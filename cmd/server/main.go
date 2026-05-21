@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"net/http"
 
@@ -68,6 +69,9 @@ func main() {
 	paymentHandler := handler.NewPaymentHandler(paymentClient.Client)
 	paymentHandler.RegisterRoutes(v1.Group("/payments"))
 
+	for _, route := range r.Routes() {
+		fmt.Printf("Route: %s %s\n", route.Method, route.Path)
+	}
 	log.Printf("pharmacy-api-gateway listening on :%s", cfg.HTTPPort)
 	if err := r.Run(":" + cfg.HTTPPort); err != nil {
 		log.Fatalf("server error: %v", err)
